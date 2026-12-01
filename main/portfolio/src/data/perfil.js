@@ -4,7 +4,7 @@ export const perfil = {
     Cargo: 'Estudante',
     cidade: 'Cruz das Almas',
     email: 'viniciuschagas1520@gmail.com',
-    resumo: 'Estou aprendendo etc etc etc',
+    resumo: 'Sou apaixonado por tecnologia e estou focado em aprender desenvolvimento web. Busco transformar ideias em projetos reais através do código.',
     habilidades: ["HTML","CSS","Bootstrap","JavaScript","Python","React","Git"],
      formacao: [
     {

@@ -11,9 +11,14 @@ import Badge from './components/Badge/Badge.jsx'
 import Icone from './components/Icone/Icone.jsx'
 import Formacao from './components/Formacao/Formacao.jsx'
 import ListaProjetos from './components/ListaProjetos/ListaProjetos.jsx'
+import { useEffect } from "react"
 
 
 function App() {
+
+ useEffect(() => {
+  document.title = `${perfil.nome} - Portfólio`
+}, [])
 
   return (
     <>
