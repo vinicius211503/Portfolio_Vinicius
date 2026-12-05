@@ -1,11 +1,18 @@
-function Footer({ nome, email }) {
+function Footer({ nome, email, whatsapp }) {
   return (
     <footer className="rodape">
       <div className="container rodape__linha">
         <span>
-          © 2026 {nome} · {email}
+          © 2026 {nome} · {email} ·
+          <a
+            href={`https://wa.me/${whatsapp}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {' '}WhatsApp
+          </a>
         </span>
-        <span>feito com React · Residência em TIC 19</span>
+        <span>feito com React · Juventude Dev</span>
       </div>
     </footer>
   )

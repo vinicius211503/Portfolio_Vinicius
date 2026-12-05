@@ -1,6 +1,6 @@
 import Icone from '../Icone/Icone.jsx'
  
-function Hero({ nome, cargo, resumo, cidade }) {
+function Hero({ nome, cargo, resumo }) {
   return (
     <section className="hero" id="topo">
       <div className="container hero__linha">
@@ -22,28 +22,12 @@ function Hero({ nome, cargo, resumo, cidade }) {
           </div>
         </div>
  
-        <div
-          className="janela"
-          role="img"
-          aria-label={`Trecho de código com os dados de ${nome}`}
-        >
-          <div className="janela__topo">
-            <span className="janela__ponto"></span>
-            <span className="janela__ponto"></span>
-            <span className="janela__ponto"></span>
-            <span className="janela__nome">perfil.js</span>
-          </div>
-          <pre className="janela__codigo">
-            <code>
-              <span className="cod-palavra">export const</span> perfil = {'{'}
-              {'\n  '}nome: <span className="cod-texto">'{nome}'</span>,
-              {'\n  '}cidade: <span className="cod-texto">'{cidade}'</span>,
-              {'\n  '}foco: <span className="cod-texto">'React'</span>,
-              {'\n'}
-              {'}'}
-            </code>
-          </pre>
-        </div>
+        <figure className="hero__foto">
+          <img
+            src="/foto-vinicius.webp"
+            alt={`Retrato de ${nome}`}
+          />
+        </figure>
       </div>
     </section>
   )

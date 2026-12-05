@@ -1,14 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Card from '../Card/Card.jsx'
 import Badge from '../Badge/Badge.jsx'
 import Icone from '../Icone/Icone.jsx'
 import { coresDasTecnologias } from '../../data/tecnologias.js'
 
 function CardProjeto({ titulo, descricao, tecnologias = [], repositorio }) {
-     const [curtidas, setCurtidas] = useState(0)
+  const chaveCurtida = `curtida-${titulo}`
+  const [curtido, setCurtido] = useState(
+    () => localStorage.getItem(chaveCurtida) === 'true'
+  )
+
+  useEffect(() => {
+    localStorage.setItem(chaveCurtida, String(curtido))
+  }, [chaveCurtida, curtido])
  
   function curtir() {
-    setCurtidas((atual) => atual + 1)
+    setCurtido((atual) => !atual)
   }
   
   return (
@@ -22,22 +29,24 @@ function CardProjeto({ titulo, descricao, tecnologias = [], repositorio }) {
       </div>
       <div className="cartao__rodape">
         <a 
-        className='botao botao-primario'
+        className='botao botao--primario'
         href={repositorio}
-        target='-blank'
+        target='_blank'
         rel='noreferrer'
+        aria-label={`Abrir ${titulo} no GitHub em uma nova aba`}
         >
-          ver no Github <Icone nome="seta" tamanho={18}/>
+          ver no GitHub <Icone nome="seta" tamanho={18}/>
         </a>
  
          <button
           type="button"
-          className={curtidas > 0 ? 'curtir curtir--ativo' : 'curtir'}
+          className={curtido ? 'curtir curtir--ativo' : 'curtir'}
           onClick={curtir}
-          aria-label={`Curtir ${titulo}`}
+          aria-label={`${curtido ? 'Remover curtida de' : 'Curtir'} ${titulo}`}
+          aria-pressed={curtido}
         >
           <Icone nome="coracao" tamanho={18} />
-          {curtidas}
+          {curtido ? 1 : 0}
         </button>
       </div>
     </Card>

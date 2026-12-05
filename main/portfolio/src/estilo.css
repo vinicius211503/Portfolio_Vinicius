@@ -1050,6 +1050,8 @@ main > .secao:last-child {
   font-family: var(--fonte-codigo);
   font-size: 0.8125rem;
   font-weight: 600;
+  cursor: pointer;
+  user-select: none;
 }
 
 /* .curtir--ativo
@@ -1114,9 +1116,9 @@ main > .secao:last-child {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 56px;
+  gap: 72px;
   align-items: center;
-  padding-block: 88px 96px;
+  padding-block: 72px 88px;
 }
 
 /* .hero__texto
@@ -1223,6 +1225,38 @@ main > .secao:last-child {
   gap: 14px;
   margin-top: 36px;
 }
+
+/* Retrato principal do Hero: cartão vertical com moldura moderna. */
+.hero__foto {
+  position: relative;
+  flex: 0 1 420px;
+  min-width: 320px;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--borda-forte);
+  border-radius: 28px;
+  background: var(--superficie);
+  box-shadow: var(--sombra-cartao);
+}
+
+.hero__foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+.hero__foto img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
 
 /* janela de código: parece um editor e fica escura nos dois temas */
 /* .janela
@@ -1347,6 +1381,12 @@ main > .secao:last-child {
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 48px;
   align-items: start;
+}
+
+/* O texto expandido fica apenas no bloco da esquerda. */
+.sobre > .cartao {
+  height: auto;
+  align-self: start;
 }
 
 /* .sobre__texto
@@ -1495,6 +1535,12 @@ main > .secao:last-child {
 .chamada__texto {
   flex: 1 1 400px;
   min-width: 0;
+}
+
+.chamada__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 /* .chamada h2
@@ -2330,6 +2376,13 @@ textarea.campo__entrada {
     gap: 40px;
   }
 
+  .hero__foto {
+    flex-basis: 420px;
+    width: min(100%, 420px);
+    min-width: 0;
+    margin-inline: auto;
+  }
+
   .chamada {
     padding: 36px 24px;
   }
@@ -2400,5 +2453,18 @@ textarea.campo__entrada {
 
   .hero__acoes .botao {
     width: 100%;
+  }
+
+  .chamada__acoes {
+    width: 100%;
+  }
+
+  .chamada__acoes .botao,
+  .cartao__rodape .botao {
+    width: 100%;
+  }
+
+  .cartao__rodape {
+    flex-wrap: wrap;
   }
 }

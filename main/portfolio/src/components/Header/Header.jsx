@@ -10,7 +10,7 @@ function Header({usuario}){
     return(
         <header className="cabecalho">
             <div className="container cabecalho__linha">
-                <a className="logo" href="#topo">
+                <a className="logo" href="#topo" aria-label="Ir para o início">
                     -/{usuario}
                     <span>_</span>
                 </a>
@@ -25,6 +25,9 @@ function Header({usuario}){
         </button>
  
         <nav className={menuAberto ? 'menu menu--aberto' : 'menu'}>
+          <a className="menu__link" href="#topo" onClick={fecharMenu}>
+            início
+          </a>
           <a className="menu__link" href="#sobre" onClick={fecharMenu}>
             sobre
           </a>

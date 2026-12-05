@@ -22,13 +22,13 @@ function App() {
 
   return (
     <>
+    <a className="pular-link" href="#conteudo">pular para o conteúdo</a>
     <Header usuario={perfil.usuario}/>
-     <main>
+     <main id="conteudo" tabIndex={-1}>
         <Hero
           nome={perfil.nome}
           cargo={perfil.cargo}
           resumo={perfil.resumo}
-          cidade={perfil.cidade}
           bio={perfil.bio}
         />
           <Secao id="sobre">
@@ -39,6 +39,7 @@ function App() {
               nome={perfil.nome}
               cidade={perfil.cidade}
               resumo={perfil.resumo}
+              bio={perfil.bio}
             />
             <Card>
               <h3 className="rotulo">Habilidades</h3>
@@ -59,7 +60,7 @@ function App() {
           <h2 className="secao__titulo">Onde estudei</h2>
           <Formacao itens={perfil.formacao} />
         </Secao>
-         <Secao>
+         <Secao id="projetos">
           <p className="etiqueta-secao">02 / projetos</p>
           <h2 className="secao__titulo">Projetos</h2>
            <ListaProjetos projetos={projetos} />
@@ -73,16 +74,30 @@ function App() {
               </h2>
               <p>Estou em busca do primeiro estágio. Me mande uma mensagem!</p>
             </div>
-            <a
-              className="botao botao--primario"
-              href={`mailto:${perfil.email}`}
-            >
-              mandar e-mail <Icone nome="seta" tamanho={18} />
-            </a>
+            <div className="chamada__acoes">
+              <a
+                className="botao botao--primario"
+                href={`https://wa.me/${perfil.whatsapp}?text=${encodeURIComponent('Olá, Vinícus! Vi seu portfólio.')}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                falar no WhatsApp
+              </a>
+              <a
+                className="botao botao--contorno"
+                href={`mailto:${perfil.email}?subject=${encodeURIComponent('Contato pelo portfólio')}&body=${encodeURIComponent('Olá, Vinícus! Vi seu portfólio e gostaria de conversar.')}`}
+              >
+                mandar e-mail <Icone nome="seta" tamanho={18} />
+              </a>
+            </div>
           </div>
         </Secao>
       </main>
-            <Footer nome={perfil.nome} email={perfil.email} />
+            <Footer
+              nome={perfil.nome}
+              email={perfil.email}
+              whatsapp={perfil.whatsapp}
+            />
 
 
     </>

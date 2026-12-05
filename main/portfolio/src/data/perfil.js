@@ -1,32 +1,34 @@
 export const perfil = {
     nome: 'Vinícus Chagas',
     usuario: 'Vinícius',
-    Cargo: 'Estudante',
+    cargo: 'Estudante',
     cidade: 'Cruz das Almas',
     email: 'viniciuschagas1520@gmail.com',
-    resumo: 'Sou apaixonado por tecnologia e estou focado em aprender desenvolvimento web. Busco transformar ideias em projetos reais através do código.',
+    whatsapp: '5575981817921',
+    resumo: 'Estudante de Engenharia da Computação, apaixonado por tecnologia e desenvolvimento web.',
+    bio: 'Atualmente, curso Engenharia da Computação na UFRB. Tenho interesse em criar interfaces modernas, responsivas e acessíveis, e busco meu primeiro estágio para aplicar meus conhecimentos em HTML, CSS, JavaScript e React em projetos reais.',
     habilidades: ["HTML","CSS","Bootstrap","JavaScript","Python","React","Git"],
      formacao: [
     {
       id: 1,
-      curso: 'Residência em TIC 19 · Juventude Dev',
-      local: 'UFRB · 2026',
+      curso: 'Engenharia da Computação',
+      local: 'UFRB · Atualmente',
       descricao:
-        'Formação em desenvolvimento web com HTML, CSS, JavaScript, Git e React, sempre construindo projetos.',
+        'Graduando em Engenharia da Computação, aprofundando conhecimentos em tecnologia e desenvolvimento.',
     },
     {
       id: 2,
-      curso: 'Lógica de programação com Python',
-      local: 'Curso online · 2025',
+      curso: 'Técnico em Logística',
+      local: 'Formação técnica',
       descricao:
-        'Meu primeiro contato com programação: variáveis, condições, repetições e pequenos jogos no terminal.',
+        'Concluí a formação técnica em Logística, desenvolvendo organização, planejamento e visão de processos.',
     },
     {
       id: 3,
       curso: 'Ensino médio',
-      local: 'Escola estadual · 2024',
+      local: 'Colégio Dr. José Marcelino de Souza · Conclusão em 2021',
       descricao:
-        'Onde comecei a me interessar por tecnologia, nas aulas de informática.',
+        'Concluí o ensino médio no Colégio Dr. José Marcelino de Souza em 2021.',
     },
   ],
 }
